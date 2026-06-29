@@ -1,0 +1,320 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-foreground: var(--brand-foreground);
+
+  --color-carbs: var(--chart-2);
+  --color-fat: var(--chart-3);
+
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-inter);
+  --font-heading: var(--font-inter);
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  color-scheme: light;
+
+  /* 8px base: buttons land near 8px, cards near 16px */
+  --radius: 0.55rem;
+
+  /* lime green is the single high-chroma accent, reserved for primary actions
+     and the protein ring. --brand is the vivid fill, --brand-strong the legible
+     shade for text, --brand-foreground the dark ink that sits on the fill. */
+  --brand: oklch(0.84 0.21 128);
+  --brand-strong: oklch(0.52 0.14 134);
+  --brand-foreground: oklch(0.26 0.05 132);
+
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.27 0 0); /* Hof #222 */
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.27 0 0);
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.27 0 0);
+
+  /* primary is the brand: bold lime CTAs with dark ink text */
+  --primary: oklch(0.84 0.21 128);
+  --primary-foreground: oklch(0.26 0.05 132);
+
+  --secondary: oklch(0.974 0 0); /* #F7F7F7 */
+  --secondary-foreground: oklch(0.32 0 0);
+
+  --muted: oklch(0.974 0 0);
+  --muted-foreground: oklch(0.53 0 0); /* Foggy #767676 */
+
+  --accent: oklch(0.968 0 0);
+  --accent-foreground: oklch(0.32 0 0);
+
+  --destructive: oklch(0.585 0.205 27);
+
+  --border: oklch(0.886 0 0); /* #DDDDDD */
+  --input: oklch(0.8 0 0); /* #B0B0B0, Airbnb's defined field border */
+  --ring: oklch(0.27 0 0); /* ink focus, no colored glow */
+
+  /* protein is the lime ring; carbs (amber) and fat (indigo) stay distinct */
+  --chart-1: oklch(0.66 0.17 130);
+  --chart-2: oklch(0.76 0.13 73);
+  --chart-3: oklch(0.62 0.11 268);
+  --chart-4: oklch(0.68 0.1 215);
+  --chart-5: oklch(0.66 0.13 25);
+
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.27 0 0);
+  --sidebar-primary: oklch(0.84 0.21 128);
+  --sidebar-primary-foreground: oklch(0.26 0.05 132);
+  --sidebar-accent: oklch(0.962 0 0);
+  --sidebar-accent-foreground: oklch(0.27 0 0);
+  --sidebar-border: oklch(0.9 0 0);
+  --sidebar-ring: oklch(0.27 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/40;
+  }
+  body {
+    @apply bg-background text-foreground;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+  }
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+@layer utilities {
+  /* faint dotted grid for the hero backdrop, masked to fade out */
+  .bg-dots {
+    background-image: radial-gradient(
+      oklch(0.21 0 0 / 6%) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+    -webkit-mask-image: radial-gradient(
+      ellipse 75% 65% at 50% 0%,
+      #000 30%,
+      transparent 100%
+    );
+    mask-image: radial-gradient(
+      ellipse 75% 65% at 50% 0%,
+      #000 30%,
+      transparent 100%
+    );
+  }
+
+  /* soft green wash behind the hero, very low intensity */
+  .hero-aura {
+    background: radial-gradient(
+      60% 50% at 50% 0%,
+      color-mix(in oklch, var(--brand) 14%, transparent),
+      transparent 70%
+    );
+  }
+
+  /* Airbnb's three-layer elevation: hairline, ambient, lift */
+  .ring-shadow {
+    box-shadow:
+      0 0 0 1px oklch(0.2 0 0 / 3%),
+      0 2px 6px oklch(0.2 0 0 / 4%),
+      0 8px 20px -6px oklch(0.2 0 0 / 10%);
+  }
+
+  .animate-rise {
+    animation: rise-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* diary rows easing into the list as they are logged */
+  .animate-entry {
+    animation: entry-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* springy pop for badges and add confirmations */
+  .animate-pop {
+    animation: pop-in 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+
+  .animate-pulse-soft {
+    animation: pulse-soft 2.2s ease-in-out infinite;
+  }
+
+  /* AI vision scan line sweeping over the photo */
+  .animate-scan {
+    animation: scan 1.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+
+  /* chart bars growing up from the baseline */
+  .animate-grow {
+    transform-origin: bottom;
+    animation: grow 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* double-tap reaction burst over a post */
+  .animate-burst {
+    animation: burst 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes entry-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes scan {
+  0% {
+    top: 0;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+    opacity: 0.4;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes burst {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  35% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+  70% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.1);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-entry,
+  .animate-pop,
+  .animate-pulse-soft,
+  .animate-scan,
+  .animate-grow,
+  .animate-burst,
+  .animate-spin {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,3 +1,8 @@
+# local agent / editor tooling
+.claude/
+CLAUDE.md
+AGENTS.md
+
 # Logs
 logs
 *.log
